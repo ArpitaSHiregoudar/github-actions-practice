@@ -1,3 +1,4 @@
+
 name: CICD
 
 on:
@@ -9,19 +10,24 @@ jobs:
     steps:
       - name: Clone the Code
         run: echo "Cloning the Code"
+
   build:
-    runs-on: ubunutu-latest
+    runs-on: ubuntu-latest
+    needs: code
     steps:
       - name: Build using Docker
         run: echo "Building using Docker"
+
   test:
     runs-on: ubuntu-latest
+    needs: build
     steps:
       - name: Running test cases
         run: echo "Testing the app"
 
-   deploy:
-      runs-on: ubunut-latest
-      steps:
-        - name: Deploying
-          run: echo "Deploying"
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Deploying
+        run: echo "Deploying"
